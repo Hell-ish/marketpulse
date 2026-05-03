@@ -1,4 +1,5 @@
 import cryptoRoutes from "./routes/crypto.routes";
+import stockRoutes from "./routes/stocks.routes";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -12,7 +13,7 @@ app.use(morgan("dev"));
 app.use(express.json());
 
 app.use("/crypto", cryptoRoutes);
-
+app.use("/stocks", stockRoutes);
 app.get("/", (req, res) => {
   res.json({
     message: "MarketPulse API is running"
