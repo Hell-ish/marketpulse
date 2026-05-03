@@ -7,8 +7,11 @@ export const fetchCryptoPrices = async () => {
   const cachedData = getCache(cacheKey);
 
   if (cachedData) {
+    console.log(`CACHE HIT: ${cacheKey}`);
     return cachedData;
   }
+
+  console.log(`API CALL: ${cacheKey}`);
 
   const response = await axios.get(
     "https://api.coingecko.com/api/v3/coins/markets",

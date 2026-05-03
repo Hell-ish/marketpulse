@@ -7,8 +7,11 @@ export const fetchStockQuote = async (symbol: string) => {
   const cachedData = getCache(cacheKey);
 
   if (cachedData) {
+    console.log(`CACHE HIT: ${cacheKey}`);
     return cachedData;
   }
+
+  console.log(`API CALL: ${cacheKey}`);
 
   const response = await axios.get("https://www.alphavantage.co/query", {
     params: {
