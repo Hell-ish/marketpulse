@@ -4,6 +4,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import { apiRateLimiter } from "./middleware/rateLimiter";
 
 const app = express();
 
@@ -11,7 +12,7 @@ app.use(cors());
 app.use(helmet());
 app.use(morgan("dev"));
 app.use(express.json());
-
+app.use(apiRateLimiter);
 app.use("/crypto", cryptoRoutes);
 app.use("/stocks", stockRoutes);
 app.get("/", (req, res) => {
