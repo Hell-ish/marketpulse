@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { getStockData } from "../controllers/stocks.controller";
+import { getStock } from "../controllers/stocks.controller";
 
 const router = Router();
 
-router.get("/", getStockData);
+router.get("/", getStock);
 
 export default router;

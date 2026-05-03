@@ -21,7 +21,13 @@ export const fetchStockQuote = async (symbol: string) => {
     }
   });
 
-  const normalizedData = normalizeStock(response.data);
+  const data = response.data;
+
+  if (!data["Global Quote"] || Object.keys(data["Global Quote"]).length === 0) {
+    throw new Error("Invalid API response");
+  }
+
+  const normalizedData = normalizeStock(data);
 
   setCache(cacheKey, normalizedData, 60);
 
